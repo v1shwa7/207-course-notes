@@ -20,26 +20,59 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
-abstract class Item {
-  - title : String
-  - catalogueNumber : String
-  + getTitle() : String
-  + getCatalogueNumber() : String
+interface Borrowable {
+    + getLoanPeriod() : int
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+class Book {
+    + getLoanPeriod() : int
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class DVD {
+    + getLoanPeriod() : int
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class ReferenceItem {
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+abstract class Person {
+    - name : String
+    - id : String
+    + getName() : String
+    + getId() : String
+}
 
-' TODO: add the arrows between all of your types.
+class Member {
+    + placeHold()
+    + borrowItem()
+}
+
+class Librarian {
+    + manageHold()
+}
+
+class Hold {
+    - date : LocalDate
+}
+
+' Inheritance
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+Person <|-- Member
+Person <|-- Librarian
+
+' Interface realization
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+' Associations
+Member "1" -- "0..*" Hold
+Borrowable "1" -- "0..*" Hold
+
+' Dependencies
+Librarian ..> Hold
+Member ..> Borrowable
 
 @enduml
